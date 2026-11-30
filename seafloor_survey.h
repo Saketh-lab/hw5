@@ -11,13 +11,15 @@
 class SeafloorSurvey
 {
 public:
+  explicit SeafloorSurvey(int roboCount =0);
   void recordDebris(Location location);
   int getSignalStrength(Location location) const;
 
   // bool hasDebris() const; // EXAMPLE
 
 private:
-  std::vector<Location> debrisLocations; // TOY APPROACH
+int robotCount = 0;
+  std::vector<std::vector<int>> debrisbyRobot; // TOY APPROACH
 
   // int discoveriesRecorded = 0; // EXAMPLE
 };
