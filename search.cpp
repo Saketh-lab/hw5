@@ -96,7 +96,7 @@ SearchResult Search::findShipwreck()
 
   initializeAbysses();
 
-  frontier = std::priority_queue<Candidate, std::vector<Candidate>, CandidateLess>();
+  frontier = std::priority_queue<Candidate, std::vector<Candidate>, Candidate_less>();
 
   for (int r = 0; r <robotCount; ++r)
   {

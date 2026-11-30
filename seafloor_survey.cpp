@@ -37,7 +37,7 @@ int SeafloorSurvey::getSignalStrength(Location location) const{
   int strength =0;
   for(int i = 0; i<count; ++i){
     const std::vector<int> &segments = debrisByRobot[neighbors[i]];
-    auto itLo = std;;lower_bound(segments.begin(), segments.end(), low);
+    auto itLo = std::lower_bound(segments.begin(), segments.end(), low);
     auto itHi = std::upper_bound(segments.begin(), segments.end(), high);
     strength += static_cast<int>(itHi - itLo);
   }

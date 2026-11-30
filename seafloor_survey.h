@@ -19,7 +19,7 @@ public:
 
 private:
 int robotCount = 0;
-  std::vector<std::vector<int>> debrisbyRobot; // TOY APPROACH
+  std::vector<std::vector<int>> debrisByRobot; // TOY APPROACH
 
   // int discoveriesRecorded = 0; // EXAMPLE
 };

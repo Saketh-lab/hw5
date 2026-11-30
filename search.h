@@ -25,6 +25,7 @@ public:
   SearchResult findShipwreck(); // REQUIRED
 
 private:
+  static constexpr int EXPLORATION_CHUNK = 2000;
   Mothership &mothership; // REQUIRED
 
   SeafloorSurvey seafloorSurvey; // OPTIONAL
@@ -45,6 +46,9 @@ private:
     bool operator()(const Candidate &a, const Candidate&b) const{
       if(a.priority != b.priority){
         return a.priority <b.priority;
+      }
+      if(a.atPosition != b.atPosition){
+        return a.atPosition > b.atPosition;
       }
       return a.robot < b.robot;
     }
