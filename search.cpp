@@ -123,39 +123,49 @@ SearchResult Search::findShipwreck()
       continue;
     }
 
-    if (mothership.getActiveRobot() != r)
+    if (mothership.getActiveRobot()  != r)
     {
       mothership.switchToRobot(r);
     }
 
-    int remaining = maxReachable[r] - position[r];
-    if (remaining <= 0)
+    int chunkRemaining = EXPLORATION_CHUNK;
+    bool foundDebrisThisChunk = false;
+
+    while (chunkRemaining >0 && active[r])
     {
-      active[r] = false;
-      continue;
+      int remainingToBoundary = maxReachable[r] - position[r];
+      if (remainingToBoundary <=0)
+      {
+        active[r] = false;
+        break;
+      }
+
+      int driveAmount = std::min({MAX_SEGMENTS_PER_DRIVE, remainingToBoundary, chunkRemaining});
+      DriveResult result = mothership.driveActiveRobot(driveAmount);
+      position[r] += result.segmentsMoved;
+      chunkRemaining -=  result.segmentsMoved;
+
+      if (result.reason == DriveStopReason::ShipwreckFound)
+      {
+        return SearchResult{true, Location{r, position[r]}};
+      }
+
+      if (result.reason == DriveStopReason::DebrisFound)
+      {
+        seafloorSurvey.recordDebris(Location{r, position[r]});
+        foundDebrisThisChunk = true;
+        refreshBound(r);
+        break; 
+      }
+
+      refreshBound(r);
     }
 
-    int driveAmount = std::min(MAX_SEGMENTS_PER_DRIVE, remaining);
-    DriveResult result = mothership.driveActiveRobot(driveAmount);
-    position[r]   += result.segmentsMoved;
-
-    if (result.reason  == DriveStopReason::ShipwreckFound)
-    {
-      return SearchResult{true, Location{r, position[r]}};
-    }
-
-    if (result.reason == DriveStopReason::DebrisFound)
-    {
-      seafloorSurvey.recordDebris(Location{r, position[r]});
-    }
-
-    refreshBound(r);
     if (active[r])
     {
       pushCandidate(r);
     }
-
-    if (result.reason == DriveStopReason::DebrisFound)
+    if (foundDebrisThisChunk)
     {
       notifyNeighbors(r);
     }
